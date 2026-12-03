@@ -1,0 +1,81 @@
+@ChubbClaimsBackend_HostAddress = http://localhost:5132
+@claimant = 1
+@staff = 2
+@manager = 4
+
+### Database connection
+GET {{ChubbClaimsBackend_HostAddress}}/api/health
+Accept: application/json
+
+### Claimant: report incident
+POST {{ChubbClaimsBackend_HostAddress}}/api/claimant/claims
+Content-Type: application/json
+X-User-Id: {{claimant}}
+
+{
+  "claimType": 0,
+  "description": "Rear-ended at a junction. Bumper and tail light damaged.",
+  "amount": 2400.00,
+  "incidentDate": "2026-11-28"
+}
+
+### Claimant: track own claims
+GET {{ChubbClaimsBackend_HostAddress}}/api/claimant/claims
+X-User-Id: {{claimant}}
+
+### Claimant: track one claim
+GET {{ChubbClaimsBackend_HostAddress}}/api/claimant/claims/1
+X-User-Id: {{claimant}}
+
+### Claimant: provide additional info
+POST {{ChubbClaimsBackend_HostAddress}}/api/claimant/claims/1/info
+Content-Type: application/json
+X-User-Id: {{claimant}}
+
+{
+  "note": "Police report number PR-4412 is now available."
+}
+
+### Claimant: view decisions
+GET {{ChubbClaimsBackend_HostAddress}}/api/claimant/claims/1/decisions
+X-User-Id: {{claimant}}
+
+### Staff: view claims (optional status, claimType, assignedStaffId)
+GET {{ChubbClaimsBackend_HostAddress}}/api/staff/claims
+X-User-Id: {{staff}}
+
+### Staff: assess (outcome 1 = reviewing, 2 = accepted)
+POST {{ChubbClaimsBackend_HostAddress}}/api/staff/claims/1/assess
+Content-Type: application/json
+X-User-Id: {{staff}}
+
+{
+  "notes": "Photos and police report match the description.",
+  "outcome": 2
+}
+
+### Staff: settle an accepted claim
+POST {{ChubbClaimsBackend_HostAddress}}/api/staff/claims/1/settle
+Content-Type: application/json
+X-User-Id: {{staff}}
+
+{
+  "notes": "Paid to the repairer."
+}
+
+### Staff: reject a claim
+POST {{ChubbClaimsBackend_HostAddress}}/api/staff/claims/1/reject
+Content-Type: application/json
+X-User-Id: {{staff}}
+
+{
+  "reason": "Damage predates the policy."
+}
+
+### Staff: team workload and performance
+GET {{ChubbClaimsBackend_HostAddress}}/api/staff/team
+X-User-Id: {{staff}}
+
+### Manager: outstanding claims
+GET {{ChubbClaimsBackend_HostAddress}}/api/manager/claims/outstanding
+X-User-Id: {{manager}}
