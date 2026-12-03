@@ -31,7 +31,10 @@ app.MapGet("/api/health", async (ClaimsDbContext db) =>
         : Results.Problem("Database connection failed.");
 });
 
-app.UseHttpsRedirection();
+if (!app.Environment.IsDevelopment())
+{
+    app.UseHttpsRedirection();
+}
 app.UseAuthorization();
 app.MapControllers();
 app.Run();
