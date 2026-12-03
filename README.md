@@ -39,3 +39,34 @@ The claims management system has 3 roles:
 ### 3. Manager
 
 1. View outstanding claim
+
+## Data Design
+
+### Claim
+
+{
+ClaimId: int,
+UserId: int,
+ClaimType: {0:vehicle, 1:property},
+ClaimantName: string,
+Description: string,
+Amount: float,
+Status: {0: applied, 1: reviewing, 2: accepted, 3: settled, 4: rejected},
+IncidentDate: date,
+SubmittedAt: date,
+UpdatedAt: date,
+AssignedStaffId: int,
+AssignedStaffName: string
+}
+
+### User
+
+{
+Id: int,
+Username: string,
+Email: string,
+Name: string,
+Address: string,
+Phone: string,
+Role: {Claimant, Staff, Manager}
+}
